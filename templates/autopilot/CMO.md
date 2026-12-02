@@ -56,6 +56,7 @@ Write down at least six candidates, one line each, from these sources:
 |---|---|
 | social, engagement | [shared workflow](../WORKFLOW.md), `x-post-search`, `reddit-thread-search` (recent and Google-ranked threads), [Reddit post check](../activities/reddit-post-check.md) |
 | directory, backlinks | [promotion opportunities](../activities/promotion-opportunities/WORKFLOW.md), [domain rank check](../activities/domain-rank.md), `ahrefs-domain-rating` |
+| press | [journalist requests](../activities/press/WORKFLOW.md) (needs the services joined and the person quoted confirmed) |
 | launch | `product-hunt-launch` |
 | blog, SEO | [blog](../activities/blog/WORKFLOW.md), [Search Console](../activities/search-console/WORKFLOW.md), `blog-refresher`, `seo-title-optimization` |
 | competitor | [competitor analysis](../activities/competitor-analysis.md) |

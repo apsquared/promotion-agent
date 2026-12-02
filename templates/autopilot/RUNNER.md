@@ -69,6 +69,8 @@ npm run promotion -- release --database <registry> --lease <lease-id> --agent <n
 
 Leave out `--filed` when you filed nothing. Give `--note` with any outcome when one line would help the user read the day's summary, such as what you changed your mind about; `failed` always needs one.
 
+If promotion-agent's own instructions or helpers got in the way during the task, [file a papercut](../WORKFLOW.md#report-papercuts) before releasing.
+
 Do not skip a task on your own judgment. When a task no longer seems worth doing, snooze it for 14 days with the reason starting `Proposed skip:` so the user sees it in the brief and decides. A task that fails or expires twice in a week stops being claimed until someone looks at it.
 
 Then claim the next task. Stop when `claim` returns no claim or the run limit is reached.

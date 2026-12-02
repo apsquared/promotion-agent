@@ -1,5 +1,18 @@
 # Continue here
 
+## Journalist requests, skill quality and AI fact check — 2026-12-01
+
+User request: after a review of the user's X bookmarks, (1) add journalist requests, (2) make updates from Uber Engineering's post on evaluating agent skills, and (3) add OpenAEO's accuracy check to AI visibility. PLAN P26 and P27, WORKFLOW v0.28.
+
+- **Journalist requests (`press`):** `templates/activities/press/WORKFLOW.md` (setup, filter, at most three pitches, copy-paste layout, `marketing/press/PRESS.md` and `LOG.md`, publication check three weeks out) and `SOURCES.md` (services as their own pages stated on 2026-12-01; Help a B2B Writer and Terkel redirected elsewhere and were not reviewed; no service stated its link policy). Wired into WORKFLOW (route, budget row, duplicate rule), `src/core/task-prompt.ts` (`press` category and steps), `src/interactive/autopilot.ts` (CMO catalog), `templates/autopilot/CMO.md`, promotion opportunities, README, `docs/USING.md` and the installed guide in `src/onboarding/install.ts`. No new skill or command: the shared routes reach it.
+- **Papercuts:** new WORKFLOW section "Report papercuts": agents append a fixed-format entry to `papercuts.md` next to the registry when promotion-agent's own instructions or helpers get in the way, check open entries and their workarounds first, and keep product details out. The runner files one before releasing; the work summary counts them; `docs/PRIVACY.md` says where they live.
+- **Maintainer guide:** `docs/maintainers/SKILL-QUALITY.md`: papercut triage, the mechanical checks, testing a skill change on real prompts with outcome and path grading, a blind before-and-after with a noise baseline and removal tests, and cost habits.
+- **Checks:** `tests/skill-lint.test.mjs` (frontmatter name and description, 500-line skill bodies and guides, 320 relative links across 80 files, no `.mcp.json`), `tests/papercuts.test.mjs`, `tests/press.test.mjs`; publishing test pins v0.28.
+- **AI visibility fact check (from Jam's open-source OpenAEO):** new step 4 "Check the facts" in `templates/activities/ai-visibility/WORKFLOW.md` (later steps renumbered 5–7): quote every claim about the product from entity and discovery answers, attribute it only when the product is the nearest brand before it, label it against the live site, and trace each false or outdated claim to the cited URL, the product's own pages, competitor comparison pages or profiles. Wrong facts about price, plans, limits or availability are fixed at their source first; the re-measure reports each as fixed, still repeated or gone. New `ACCURACY.md` record in `RECORDS.md` (replaces the "Entity facts" table in `RUN.md`); budget row, visibility task prompt, installed guide and `AI-VISIBILITY.md` updated; test added to `tests/visibility.test.mjs`.
+- Not adopted from Uber: telemetry hooks, per-skill cost measurement, a spec-to-SKILL.md compiler, A/B testing infrastructure.
+
+Validation: `npm run build` then `npm run check` passed both typechecks and **171/171 tests**. Not exercised: a live journalist-request run, a session filing a papercut, a triage pass, a fact check on real pasted answers.
+
 ## X reply routine — 2026-11-27
 
 User request: make the X reply strategy a generic, repeatable routine in this repository, easy to run, with output the user can copy and paste; account-specific records belong in the user's own checkout, not here.
