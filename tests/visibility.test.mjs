@@ -32,7 +32,8 @@ test('shared workflow routes AI visibility requests to the one canonical activit
   const route = workflow.split('\n').find(line => line.startsWith('- **"How do we show up in ChatGPT?"'));
   assert.ok(route, 'AI visibility request route missing');
   assert.match(route, /activity `visibility`/);
-  assert.match(route, /`manual`.*`session-search`/);
+  assert.match(route, /`manual`.*`browser`.*`session-search`/);
+  assert.match(route, /only after the user chooses it/);
   assert.ok(links('templates/WORKFLOW.md').includes(resolve(activityDir, 'WORKFLOW.md')));
   const row = workflow.split('\n').find(line => line.startsWith('| visibility |'));
   assert.ok(row, 'AI visibility budget row missing');
@@ -127,4 +128,68 @@ test('AI visibility checks each claim about the product and traces wrong ones to
   assert.match(readFileSync('templates/WORKFLOW.md', 'utf8').split('\n').find(line => line.startsWith('| visibility |')), /fact check tracing each wrong claim to its source page/);
   const prompt = readFileSync('src/core/task-prompt.ts', 'utf8');
   assert.match(prompt, /trace each false or outdated one to the page it came from, in ACCURACY\.md/);
+});
+
+test('AI visibility ends every run with a one-page report: score, prompts table, sources and specific recommendations', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  for (const section of ['## Score', '## Report the results', '## Save']) assert.ok(text.includes(section), `procedure lacks ${section}`);
+  for (const rule of [
+    'answers that name the product ÷ discovery answers probed × 100',
+    'entity prompts contain the product\'s name',
+    '`session-search` results are not engine answers',
+    'Score each tracked competitor the same way',
+    'Always print the fraction behind the score',
+    'mark it `provisional`',
+    '**Accuracy** sits beside the score, never inside it',
+    'No answers yet means no score',
+    '`✓ #n` (named at position n), `✗` (not named) or `–` (not probed)',
+    'at most five numbered actions',
+    'a recommendation the user can\'t act on today is not one',
+    'Compare scores only when the prompt-set version, engines and slots match',
+    '](RECORDS.md#reportmd)',
+  ]) assert.ok(text.includes(rule), `report rules lack: ${rule}`);
+  const records = readFileSync(resolve(activityDir, 'RECORDS.md'), 'utf8');
+  const report = records.slice(records.indexOf('## REPORT.md'), records.indexOf('## PROMPTS.md'));
+  assert.ok(report.length > 0, 'REPORT.md shape missing');
+  const order = ['**Score:', 'Competitors on the same answers:', 'Accuracy:', 'Change:', '## Prompts', '## Wrong facts', '## Top sources cited instead', '## Recommendations', 'Re-measure on or after', 'Limits:'];
+  const positions = order.map(marker => report.indexOf(marker));
+  for (const [i, marker] of order.entries()) assert.ok(positions[i] >= 0, `REPORT.md example lacks ${marker}`);
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'REPORT.md sections out of order');
+  assert.match(report, /\| ID \| Prompt \| ChatGPT \| Perplexity \| Gemini \| Claude \| Named instead \|/);
+  // The fictional example's score agrees with its fraction.
+  const [, score, k, n] = report.match(/\*\*Score: (\d+) \/ 100 · [a-z ]+\*\* — named in (\d+) of (\d+)/);
+  assert.equal(Number(score), Math.round((Number(k) / Number(n)) * 100));
+  assert.match(records, /## Score\n\nDiscovery answers \(entity prompts excluded\)/);
+  assert.match(readFileSync('src/core/task-prompt.ts', 'utf8'), /Write REPORT\.md in the activity's fixed shape/);
+  assert.match(readFileSync('templates/WORKFLOW.md', 'utf8').split('\n').find(line => line.startsWith('| visibility |')), /one-page report with a 0–100 score/);
+});
+
+test('AI visibility offers paste or browser automation, warns about terms of use and leaves the choice to the user', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  assert.ok(text.includes('### Choose paste or browser') && text.includes('### `browser`'), 'browser choice sections missing');
+  for (const rule of [
+    '**Automating these services may violate their terms of use**',
+    "It's your decision and your risk.",
+    'Never choose `browser` for the user, never treat silence or a task\'s wording as the choice',
+    'Without a choice, use `manual`.',
+    'terms risk accepted by the owner on <date>',
+    'Never sign in, enter credentials, solve or bypass a CAPTCHA or bot check',
+    'give the user the remaining slots as a `manual` probe sheet',
+    'only when the marketing context records the standing choice',
+    'Do not call AI provider APIs, launch AI CLIs or ask the user for API keys.',
+    'Count only `manual` and `browser` answers',
+  ]) assert.ok(text.includes(rule), `browser option lacks: ${rule}`);
+  for (const path of entrypoints) {
+    const entry = readFileSync(path, 'utf8');
+    assert.match(entry, /`manual`, `browser` and `session-search`/, `${path} does not offer the browser option`);
+    assert.match(entry, /terms-of-use warning/, `${path} does not carry the warning`);
+    assert.match(entry, /only after the user chooses it/, `${path} lets the agent choose`);
+    assert.doesNotMatch(entry, /browser-driven chat interfaces/, `${path} still forbids the browser option`);
+  }
+  assert.equal(readFileSync('.claude/skills/promotion-visibility/SKILL.md', 'utf8'), readFileSync(entrypoints[0], 'utf8'));
+  const prompt = readFileSync('src/core/task-prompt.ts', 'utf8');
+  assert.match(prompt, /ask me with the activity's terms-of-use warning, and use paste unless I choose browser/);
+  const install = readFileSync('src/onboarding/install.ts', 'utf8');
+  assert.match(install, /Browser automation may violate those services' terms of use/);
+  assert.doesNotMatch(install, /browser-driven chat interfaces/);
 });

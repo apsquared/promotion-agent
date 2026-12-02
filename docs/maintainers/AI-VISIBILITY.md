@@ -165,7 +165,7 @@ Publish it as a public report page (a `product` or `blog` task), then use it as 
 
 ### 8. Re-measure
 
-Re-run the same prompt set on a schedule held by a queued task (for example "Not before 2026-11-18"), never a timer. Retrieval changes show within weeks; memory changes only with new model versions. Report per prompt and per engine, never as one blended score:
+Re-run the same prompt set on a schedule held by a queued task (for example "Not before 2026-11-18"), never a timer. Retrieval changes show within weeks; memory changes only with new model versions. Lead with the 0–100 score (see Report below), then report per prompt and per engine:
 
 - mention rate (us and each competitor), position in the answer, and whether the description is accurate;
 - share of cited URLs that are earned versus owned;
@@ -174,6 +174,12 @@ Re-run the same prompt set on a schedule held by a queued task (for example "Not
 
 Completing outreach or site tasks never completes the visibility goal; only a re-measure shows movement, and even then correlation with a specific task is not proof that it caused the change.
 
+### Report and score (added 2026-12-02)
+
+User request: make the output of every run clear and concise, with a table of prompts and results, the sources, clear recommendations and a score. Each run now ends with `REPORT.md`, also given in the conversation, in a fixed order: headline score, a prompts × engines table (`✓ #n`, `✗`, `–`), wrong facts, the top five sources cited instead, at most five recommendations and limits. Each recommendation names the exact page, source or prompt, the evidence behind it and its task ID.
+
+The score is the share of discovery answers that name the product, × 100, with each tracked competitor scored on the same answers. It replaces the earlier "never one blended score" rule as a headline only: the per-prompt table is always shown beneath it. Choices: entity prompts are excluded because they contain the product's name; `session-search` results are excluded because they are not engine answers; no weighting by priority, so the user can check the arithmetic from the fraction; accuracy is shown beside the score instead of folded into it, because a well-known product described wrongly and an unknown product are different problems; below 10 answers the score is `provisional`; scores are compared only across runs with the same prompt-set version, engines and slots.
+
 ## Probe adapters
 
 The probe is the one step that needs other AI systems, and AGENTS.md says not to spawn AI CLIs or check provider authentication. The design follows P13's adapter pattern, with a manual default:
@@ -181,10 +187,11 @@ The probe is the one step that needs other AI systems, and AGENTS.md says not to
 | Adapter | How it works | Cost and boundary |
 |---|---|---|
 | `manual` (default) | The agent writes a probe sheet: each prompt, which engine, which mode, and how to get a clean session. The user runs it in their own apps and pastes the answers and cited links back; the agent parses and records them. | No provider calls or keys. Slow; N is small. |
+| `browser` (user's choice) | The agent works through the same probe sheet itself in the user's browser, with whatever browser tools the session has: one new chat per prompt, logged out or temporary where possible, saving the answer and cited links. Offered beside `manual` with a word-for-word warning that it may violate the services' terms and risk the account; used only after the user chooses it, optionally remembered per product in the marketing context. Stops at any login, CAPTCHA or limit and hands the rest back as a manual sheet. | No provider API or keys. Terms risk is the user's. |
 | `session-search` | The agent runs the prompts and fan-out searches through the session's own search tools and the built-in browser (Bing, plus whatever engine the session's search uses). This shows what ranks and is retrievable, not what any assistant answers. | No AI provider. Always available as a complement to `manual`. |
 | `engine-api` (opt-in, needs a scope decision) | The agent calls search-enabled APIs with structured citations under the user's host permissions, using the user's own keys from their environment: OpenAI Responses with web search, Perplexity, Claude with the web search tool, Gemini with grounding (which also returns its fan-out queries). | Paid; reaches outside the current boundary (see open decisions). Promotion-agent code would still store no key. |
 
-Two more options were considered and are not proposed. Asking the current session's own model in memory mode is free, but the agent has just read the product's context, so its answer is biased; at most it is a labeled weak signal. Driving the consumer chatgpt.com or claude.ai interface through the user's browser is fragile, may conflict with those services' terms, and runs into bot detection.
+Two more options were considered and are not proposed. Asking the current session's own model in memory mode is free, but the agent has just read the product's context, so its answer is biased; at most it is a labeled weak signal. Driving the consumer chatgpt.com or claude.ai interface through the user's browser was first rejected as fragile, possibly against those services' terms and prone to bot detection; on 2026-12-02 the user chose to offer it as the `browser` adapter, with the terms risk stated and left to each user (see Decisions).
 
 Hosted trackers (Profound, Peec, Promptwatch, Otterly, from about $29/month) do the same measurement continuously. A user who already pays for one can paste its exports into the same records.
 
@@ -206,6 +213,10 @@ The user decided on 2026-10-21:
 2. **Default engines:** ChatGPT, Perplexity, Gemini and Claude. Muse, Google AI Mode and Copilot only on request.
 3. **Training crawlers:** a per-product choice. The site proposal presents both options without a default and records the user's choice in the workspace's marketing context.
 4. **First baseline:** BarGPT.
+
+The user decided on 2026-12-02:
+
+5. **Browser automation:** offer the user paste or browser automation for engine answers. The skill says clearly that automating consumer chat apps may violate their terms of use and risk the account, and the user decides. Paste stays the default and the fallback. Provider APIs (`engine-api`) remain deferred.
 
 Still open: a standalone `skills/` version (like `product-video`) for use without a registered workspace.
 
