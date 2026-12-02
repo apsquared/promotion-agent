@@ -37,7 +37,9 @@ Resume `marketing/ai-visibility/PROMPTS.md` when it exists. Otherwise draft one:
 | Alternative | "alternatives to [competitor]" |
 | Comparison | "[competitor] vs [competitor]" (include the product only when people already compare it) |
 | Constraint | "free / no sign-up / for iPhone …" |
-| Entity | "what is [product]?", "is [product] free?", "is [product] any good?" |
+| Entity | "what is [product]?", "is [product] free?", "how much does [product] cost?", "does [product] work with X?", "is [product] any good?" |
+
+Include enough entity prompts to cover the facts a buyer checks before paying: price, plans and free tier, limits, key features and integrations, and who it is for. Together with the discovery answers they feed the [fact check](#4-check-the-facts).
 
 Check that the set follows the buyer's journey, not just the category: people who feel the problem but don't know the category exists ask problem prompts without category words; people who know the category ask category and constraint prompts; people choosing between tools ask alternative and comparison prompts; people who already know the product ask entity prompts. A set made only of "best X" prompts misses the earlier stages, where assistants often decide which tools get named at all.
 
@@ -84,9 +86,26 @@ Write `marketing/ai-visibility/<run-date>/RUN.md`. For each prompt × engine × 
 
 Sources come only from returned citations and the fan-out searches. Never ask a model where an answer came from: for memory-mode answers it has no record and will invent plausible sources. Never fill a missing citation from memory.
 
-For entity prompts, record each wrong or stale fact and the cited source behind it, if any; those sources are correction targets.
+Collect every factual claim an answer makes about the product, from entity answers and from discovery answers where it is one option in a list, for the fact check below. Wrong claims often live in the discovery answers.
 
-## 4. Build the citation gap map
+## 4. Check the facts
+
+An assistant that names the product with the wrong price, a retired plan or a missing feature can cost the sale it was about to make. Check every claim collected in step 3 and save `marketing/ai-visibility/<run-date>/ACCURACY.md`:
+
+1. **Quote it.** Record each claim word for word with its prompt, engine, mode and run.
+2. **Attribute it.** A claim belongs to the product only when the product is the nearest brand named before it; a price beside its name may be a competitor's. Flag answers that describe a different company with a similar name.
+3. **Check it** against the product's live site and its sourced facts. Label it `accurate`, `false`, `outdated` or `unverifiable`, with the page and date that show the truth. A fact the site states nowhere is `unverifiable`, and that missing page is itself a finding.
+4. **Trace each false or outdated claim** to where it came from, in this order:
+   - the URL the answer cited for it;
+   - the product's own pages and profiles that still carry the wrong version: old guides and blog posts, a stale plan limit, numbers that differ between pages, llms.txt or a page written for AI, a subdomain engines rarely reach, an old or mirror domain, prices only in images or JavaScript, leftover text from an earlier product. Search the site (`site:` search and the sitemap) for the wrong wording;
+   - competitors' comparison and alternatives pages;
+   - directories, review sites and other profiles.
+
+   Record the URL and the exact wrong passage, or `source not found`. Never ask a model where it got a claim, and never guess a source.
+
+Rank wrong claims by how many answers repeat them and how close they are to buying: price, plans, free tier, limits, availability and regulated status first.
+
+## 5. Build the citation gap map
 
 Classify every cited and candidate URL:
 
@@ -104,9 +123,17 @@ Classify every cited and candidate URL:
 
 A **gap** is a URL cited when a tracked competitor was named and the product was not. Rank gaps by how many prompts and engines cite them, the priority of those prompts, and how feasible it is to get in. For the top gaps, the [domain rank check](../domain-rank.md) shows how established each cited domain is; a high-authority domain is usually worth more and harder to get into. Save the ranking in `marketing/ai-visibility/<run-date>/GAPS.md`, including gaps that won't be queued yet. Deduplicate against earlier gap lists, open and done tasks, thread history and skipped/snoozed dispositions; a gap already covered by a task is updated, not re-queued.
 
-## 5. Choose plays and queue follow-ups
+## 6. Choose plays and queue follow-ups
 
-Order plays by return on effort:
+**Fix wrong facts at their source first** when a false or outdated claim concerns price, plans, limits, availability or regulated status. The product's own pages come first, because they are the most common source and the user controls them: put the fixes in the `product` proposal below. Profiles the user controls become `directory` updates. A third-party page gets an unsent correction request with the source link (`outreach`), followed up once at most. The fixes:
+
+- one sentence for each fact, used word for word on every page that states it;
+- a facts or About page with the category, price, founders, location, certifications with status and date, and who the product is not (name collisions);
+- prices and plan limits as text, not only in images or JavaScript;
+- stale pages removed or redirected, and an llms.txt or AI-instructions page that agrees with the rest of the site;
+- exact wording for regulated claims, with status and date on a crawlable page ("SOC 2 Type II in progress", not "certified").
+
+Then order the remaining plays by return on effort:
 
 1. **Get mentioned where assistants already look**, starting from the top gaps: disclosed Reddit replies in cited threads (`engagement`), roundup and publication pitches and creator outreach as unsent drafts (`outreach`), listing updates (`directory`), our own video (`video`). Choose by the source classes this run actually cited, not by a general study: published shares for Reddit versus editorial roundups disagree widely. For a young or low-authority site, put these before site work.
 2. **Make the product's site quotable**, as one `product` proposal saved in the workspace with destination and validation plan:
@@ -122,9 +149,9 @@ Order plays by return on effort:
    Whether to allow training crawlers is a **per-product decision**. Present both options (allowing them is needed for future memory-layer inclusion; blocking them keeps content out of training) and record the user's choice in the workspace's marketing context. Don't recommend a default.
 3. **Publish something only this product can be cited for:** a public report built on its own data, or a free tool or dataset built from it, proposed as a `product` or `blog` task. Every figure must come from the product's source or an approved fact; mark unverified numbers as placeholders.
 
-Follow [Keep the work moving](../../WORKFLOW.md#keep-the-work-moving): queue at most three follow-ups, highest value first, and keep the rest in `GAPS.md`. Always include the re-measure task unless one is already open (see step 6). Drafts stay unsent; every pitch, reply and post needs its own approval under the shared workflow.
+Follow [Keep the work moving](../../WORKFLOW.md#keep-the-work-moving): queue at most three follow-ups, highest value first, and keep the rest in `GAPS.md`. Always include the re-measure task unless one is already open (see step 7). Drafts stay unsent; every pitch, reply and post needs its own approval under the shared workflow.
 
-## 6. Re-measure
+## 7. Re-measure
 
 Queue a `visibility` task "Re-measure AI visibility" with `Not before` four weeks out, never a timer. A re-measure uses the same prompt-set version, engine set and sheet slots, starting with the first sheet's slots, or states what changed. Retrieval results can move between runs; memory results change only with model versions, so compare memory-mode results per model.
 
@@ -132,14 +159,15 @@ Report per prompt and per engine, never one blended score:
 
 - the product's and each tracked competitor's mention rate (k of N), position and description accuracy;
 - the share of cited URLs that are earned versus owned;
-- gaps closed and opened since the last run, with the task that targeted each gap.
+- gaps closed and opened since the last run, with the task that targeted each gap;
+- each wrong claim from the last run: fixed at its source (with the task), still repeated, or gone. Engines recrawl at different speeds, so a claim can persist for weeks after its source is fixed.
 
 A change after a task is correlation, not proof that the task caused it. Label effects "expected" until a re-measure shows them, and never claim causation.
 
 ## Save and report
 
-Save everything in the promotion workspace under `marketing/ai-visibility/` as described in [records](RECORDS.md). If no workspace write location is authorized, return the prompt set, probe sheet or results in the conversation. For a task-linked run, use the `record` helper to save draft evidence referencing `RUN.md` and `GAPS.md`.
+Save everything in the promotion workspace under `marketing/ai-visibility/` as described in [records](RECORDS.md). If no workspace write location is authorized, return the prompt set, probe sheet or results in the conversation. For a task-linked run, use the `record` helper to save draft evidence referencing `RUN.md`, `ACCURACY.md` and `GAPS.md`.
 
 A baseline has two stopping points that need the user: approval of the prompt set, then their pasted answers. Until the answers arrive, save the probe sheet, finish the `session-search` checks, keep the task open and say exactly what is pending.
 
-Report the prompt-set version, engines, adapters and run counts actually used; mention rates with N; the top gaps; any wrong entity facts; the follow-up task IDs; and limits (engines or modes not covered, blocked tools, small samples). A run task is complete only when its recorded results and gap map exist; the visibility goal is never complete, and outreach or site tasks don't complete it.
+Report the prompt-set version, engines, adapters and run counts actually used; mention rates with N; the top gaps; the wrong facts with their sources; the follow-up task IDs; and limits (engines or modes not covered, blocked tools, small samples). A run task is complete only when its recorded results, fact check and gap map exist (a fact check that finds nothing says so); the visibility goal is never complete, and outreach or site tasks don't complete it.

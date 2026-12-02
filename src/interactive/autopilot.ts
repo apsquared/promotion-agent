@@ -125,6 +125,7 @@ export const activityCatalog: { activity: string; categories: string[] }[] = [
   { activity: 'social', categories: ['social', 'x', 'twitter', 'linkedin', 'threads', 'bluesky'] },
   { activity: 'engagement', categories: ['engagement', 'outreach', 'reddit', 'community', 'reply'] },
   { activity: 'directory', categories: ['directory', 'backlink', 'listing'] },
+  { activity: 'press', categories: ['press', 'pr', 'journalist', 'haro', 'qwoted'] },
   { activity: 'launch', categories: ['launch', 'product-hunt', 'producthunt'] },
   { activity: 'blog', categories: ['blog', 'content', 'article', 'refresh', 'pseo', 'seo'] },
   { activity: 'search-console', categories: ['search-console', 'gsc'] },

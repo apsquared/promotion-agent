@@ -142,6 +142,18 @@ ChatGPT's retrieval has four gates: its search bot can crawl the page, the page 
 - **Comparison and alternatives pages** for "alternatives to X" and "A vs B" prompts.
 - **Fan-out coverage:** one clear page or section for each recurring fan-out sub-question.
 
+### Fact check (added 2026-12-01)
+
+Being named with the wrong facts can lose the sale the mention was about to make. Adapted from Jam's open-source OpenAEO skill ([repository](https://github.com/wespreadjam/openaeo), its "fixing wrong facts" playbook and branded accuracy step), each run now checks every claim the answers make about the product:
+
+- Claims come from entity answers and from discovery answers where the product is one option in a list. OpenAEO reports most false or outdated claims in its audits appeared in unbranded answers (vendor data, one company's audits).
+- A claim is attributed to the product only when the product is the nearest brand named before it; a price next to its name is often a competitor's.
+- Each claim is labeled accurate, false, outdated or unverifiable against the live site, with the page that shows the truth.
+- Each false or outdated claim is traced to its source: the cited URL, then the product's own pages (stale guides, inconsistent numbers, llms.txt, unreachable subdomains, old domains, prices only in JavaScript), then competitors' comparison pages, then directories and profiles. OpenAEO found the product's own pages were the most common source.
+- Fixes start at the source the user controls: one wording per fact everywhere, a facts page, prices as text, stale pages removed, exact regulated wording. Third-party pages get an unsent correction request. The re-measure reports each wrong claim as fixed, still repeated or gone; engines recrawl at different speeds.
+
+Not adopted from OpenAEO: running Claude through `claude -p` subprocesses (AGENTS.md rules out spawning AI CLIs), its scoring scripts, and its numbers as targets.
+
 ### 7. Publish something only the product can be cited for
 
 Proprietary data is the strongest lever for a small product, because nobody else has it and every cited source needs a reason to exist. Examples, with every figure to be confirmed from the product's source before it appears in copy:
@@ -158,6 +170,7 @@ Re-run the same prompt set on a schedule held by a queued task (for example "Not
 - mention rate (us and each competitor), position in the answer, and whether the description is accurate;
 - share of cited URLs that are earned versus owned;
 - gaps closed since the last run, linked to the tasks that targeted them, with the effect labeled "expected" unless a re-measure shows it.
+- each wrong claim from the previous run: fixed at its source, still repeated, or gone.
 
 Completing outreach or site tasks never completes the visibility goal; only a re-measure shows movement, and even then correlation with a specific task is not proof that it caused the change.
 

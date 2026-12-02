@@ -40,6 +40,7 @@ export type PromptCategory =
   | 'visibility'
   | 'blog'
   | 'search-console'
+  | 'press'
   | 'video'
   | 'release'
   | 'acquisition'
@@ -59,6 +60,7 @@ export function promptCategory(category: string): PromptCategory {
   if (c === 'visibility' || c === 'ai-visibility' || c === 'geo' || c === 'aeo') return 'visibility';
   if (c === 'blog' || c === 'content' || c === 'article' || c === 'refresh' || c === 'pseo') return 'blog';
   if (c === 'search-console' || c === 'gsc') return 'search-console';
+  if (c === 'press' || c === 'pr' || c === 'journalist' || c === 'haro' || c === 'qwoted') return 'press';
   if (c === 'video') return 'video';
   if (c === 'release' || c === 'launch-pack') return 'release';
   if (c === 'acquisition' || c === 'first-customers') return 'acquisition';
@@ -161,9 +163,10 @@ const CATEGORY_STEPS: Record<PromptCategory, string> = {
 1. Follow the AI visibility activity linked from the shared WORKFLOW.md. Resume \`marketing/ai-visibility/PROMPTS.md\` and earlier runs; if no prompt set is approved yet, draft 20–30 prompts and get my approval before probing.
 2. Probe only with the \`manual\` and \`session-search\` adapters. Write the next probe sheet for me to run in my own apps: at most 20 pastes unless I ask for more, total stated at the top, taking the next uncovered slots; do not call AI provider APIs, drive chat interfaces in a browser or ask for API keys.
 3. Run the session-search checks yourself: Bing and web results for the priority prompts and fan-out queries, robots.txt and crawler access, server-rendered content, Bing indexing and identity consistency.
-4. Record my pasted answers in RUN.md with mention rates (k of N) and only the citations the engines returned; never ask a model for its sources. Build the ranked citation gap map in GAPS.md.
-5. Queue at most three follow-ups (outreach, engagement, directory, video, product or blog, plus a re-measure not before four weeks out). Training-crawler access is my per-product decision. Pitches and replies stay unsent.
-6. Record task-linked draft evidence for RUN.md and GAPS.md. The run is complete when results and the gap map exist; the visibility goal itself is never complete.`,
+4. Record my pasted answers in RUN.md with mention rates (k of N) and only the citations the engines returned; never ask a model for its sources. Check every claim the answers make about the product against the live site and trace each false or outdated one to the page it came from, in ACCURACY.md. Build the ranked citation gap map in GAPS.md.
+5. Fix wrong facts about price, plans, limits or availability at their source first: our own pages in the product proposal, profiles as directory updates, third-party pages as unsent correction requests.
+6. Queue at most three follow-ups (outreach, engagement, directory, video, product or blog, plus a re-measure not before four weeks out). Training-crawler access is my per-product decision. Pitches and replies stay unsent.
+7. Record task-linked draft evidence for RUN.md, ACCURACY.md and GAPS.md. The run is complete when results, the fact check and the gap map exist; the visibility goal itself is never complete.`,
 
   blog: `## How to work this task
 
@@ -180,6 +183,14 @@ const CATEGORY_STEPS: Record<PromptCategory, string> = {
 3. Verify at most five pages or queries on the live page and in the current top results before proposing anything; say "indexing not verified" without URL Inspection data. No traffic predictions, repeated indexing requests or paid links.
 4. Save the dated \`REPORT.md\` in the promotion workspace and keep the product repository read only. Blog rewrites go through the blog refresh with its approval step; other page changes are separate \`product\` tasks.
 5. Record task-linked draft evidence and queue at most three follow-ups, including a re-check not before four weeks after the first change ships.`,
+
+  press: `## How to work this task
+
+1. Follow the journalist requests activity linked from the shared WORKFLOW.md. Read \`marketing/press/PRESS.md\` and \`LOG.md\` first; if \`PRESS.md\` is missing, run its setup and ask me to confirm who is quoted and their title.
+2. Work from requests I paste or forward, or a service dashboard I am signed in to, read only. Never sign in, join a service, pick a paid plan or use up my pitch credits.
+3. Keep only requests that fit my topics, name a real outlet for our buyers, whose requirements I meet and whose deadline leaves me time. Draft at most three pitches, and no more than my remaining allowance, from verified facts only; missing facts go in [brackets].
+4. **Do not send anything.** Return the copy-paste layout, log every request considered, and wait for me to say which ones I sent.
+5. Queue one publication check not before three weeks after the first pitch. Never follow up with a reporter who has not replied.`,
 
   video: `## How to work this task
 

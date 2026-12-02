@@ -10,6 +10,7 @@ marketing/ai-visibility/
     PROBE-SHEET-2.md          later sheets, each taking the next uncovered slots
     raw/                      the user's pasted answers, unedited
     RUN.md                    recorded results
+    ACCURACY.md               fact check: wrong claims and their sources
     GAPS.md                   ranked citation gap map
 ```
 
@@ -97,15 +98,33 @@ Coverage: sheet 1 complete (18 of 18 pastes).
 
 robots.txt: search bots allowed / blocked ...; training crawlers ...; server-rendered content ...; sitemap ...; Bing `site:` ...
 
-## Entity facts
+## Facts
 
-| Prompt | Engine | Wrong or stale fact | Cited source |
-|---|---|---|---|
+See ACCURACY.md: <N> claims checked, <N> wrong.
 
 ## Limits
 
 Small samples, engines or modes not covered, blocked tools.
 ```
+
+## ACCURACY.md
+
+```markdown
+# Fact check — Example Desk — 2026-11-02
+
+Truth checked against https://example-desk.example on 2026-11-02.
+
+| # | Claim (quoted) | Prompt · engine · mode · run | Label | Truth (page) | Source of the wrong version | Answers repeating it |
+|---|---|---|---|---|---|---|
+| 1 | "Example Desk costs $12 a month" | Q05 · ChatGPT · retrieval · 1 | outdated | $9 a month (https://example-desk.example/pricing) | Own page: https://example-desk.example/blog/launch, "just $12 a month" | 3 |
+| 2 | "has no offline mode" | Q03 · Perplexity · retrieval · 1 | false | Offline mode since v2 (https://example-desk.example/docs/offline) | Cited: https://example.org/note-harbor-vs-example-desk | 1 |
+| 3 | "free for teams up to 5" | Q04 · Gemini · retrieval · 1 | unverifiable | The site does not state a team limit | source not found | 1 |
+
+Not ours: claims that belonged to another brand in the same sentence (prompt, quote, brand).
+Name collisions: answers that described a different company (prompt, engine, which company).
+```
+
+Wrong claims with a source are correction targets: own pages go in the `product` proposal, controlled profiles become `directory` tasks, third-party pages get an unsent correction request.
 
 ## GAPS.md
 

@@ -24,6 +24,8 @@ Browser captures must use public or signed-out views with fictional demo data. C
 
 Keep workspaces, source mappings, private install plans, account records, and real task queues outside public repositories. Store only the sanitized facts and evidence needed for the work. Review artifacts before sharing, including local paths and metadata.
 
+Papercuts (reports of problems with promotion-agent's own instructions and helpers) stay in `papercuts.md` next to the local portfolio registry. They name workflow files and helper commands, never customer details, credentials or draft copy, and nothing sends them anywhere; share one with promotion-agent's maintainers only by choice.
+
 Use the review desk's loopback launcher and keep its session link private: it grants access to every workspace configured for that session. The desk is a local interface; hosted access requires a separate storage and authentication design.
 
 Product writes, publication, outreach, spending, committing, and pushing still require applicable explicit authorization. Deterministic helpers validate their own paths and hashes; they do not constrain all raw tools in the agent session or independently verify external outcomes.

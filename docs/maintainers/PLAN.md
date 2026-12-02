@@ -185,6 +185,8 @@ P16a delivered: WORKFLOW v0.16 routes "How do we show up in ChatGPT?" / "Run an 
 
 Acceptance: `npm run check` passes both typechecks, the build and 101 tests, including three new fictional cases (route, budget and boundary text; source and installed entrypoints after relocation, upgrade preservation and owned removal; a `visibility` task recording draft RUN.md and GAPS.md evidence and staying open in the review handoff). Native invocation, live probing, engine behavior and actual visibility changes are not covered. Installed workspaces receive this only through a reviewed upgrade.
 
+Fact check, 2026-12-01: each run now checks every claim the answers make about the product and traces each false or outdated one to its source (cited URL, own pages, competitor comparison pages, profiles), saved as `ACCURACY.md`; wrong facts about price, plans, limits or availability are fixed at the source first. Adapted from Jam's open-source OpenAEO. Acceptance: the fact-check test in tests/visibility.test.mjs; not exercised on real answers.
+
 ## P17 — keyless domain rank check (implemented locally)
 
 User request, 2026-10-23: check a domain's rank using only free approaches that need no key, including public tool websites driven through the browser. WORKFLOW v0.17 routes "What's the domain rank of example.com?" to the shared lookup at templates/activities/domain-rank.md, which the competitor and AI visibility activities link for weighing competitor and cited domains. Sources: Open PageRank's top-domains lookup and Tranco's rank endpoint over plain HTTP; Ahrefs Website Authority Checker (DR), Moz Domain Analysis (DA) and Similarweb in the browser for a shortlist. No API keys, accounts, CAPTCHA solving, task category, budget row, helper code or dependency; unavailable or blocked sources are recorded as such.
@@ -276,6 +278,18 @@ Follow-up, 2026-11-27 (user request: Claude and Codex runs must never share a na
 - **Summary:** read-only `work-summary` helper (runs by agent, kind and trigger; each lease with outcome, minutes, note, filed tasks and the records saved during it; records and tasks outside any lease; CMO memos; quiet products) and `templates/autopilot/SUMMARY.md`, routed through WORKFLOW and the `promotion-brief` skill; `docs/AUTOPILOT.md` gains an optional third scheduled prompt and a section on running Claude and Codex together.
 
 Acceptance: three new tests (names, one-task claims, the work summary) and extended CLI and docs tests. Read-only `work-summary` ran against the real registry on 2026-11-27 and wrote nothing.
+
+## P26 — journalist requests (implemented locally)
+
+User request, 2026-12-01, after a review of bookmarked X posts: add answering journalist requests (borja's "SEO MAXXING with Claude", A tier) to promotion-agent. New activity `press` in templates/activities/press/: a routine with one-time setup (who is quoted and their confirmed title, topics, verified facts, services joined by the user) and runs that filter requests by topic, outlet, eligibility, deadline and pitch allowance, then draft at most three copy-ready pitches. The user joins services and sends every pitch; no follow-ups on unanswered pitches; a publication check is queued three weeks out. SOURCES.md records Qwoted, Featured, HARO, Source of Sources, SourceBottle and ResponseSource as their own pages stated them on 2026-12-01. WORKFLOW v0.28 adds the route, budget row and duplicate rule; task prompts gain a `press` category (aliases pr, journalist, haro, qwoted); the CMO catalog and table, promotion opportunities, README, the user guide and the installed guide link it.
+
+Acceptance: tests/press.test.mjs. Not exercised: a live run against real requests.
+
+## P27 — skill quality from Uber's skill evals (implemented locally)
+
+User request, 2026-12-01: apply Uber Engineering's "How Uber Evals 1 Million Agent Skill Invocations a Month". Agents now file papercuts (problems with promotion-agent's own instructions and helpers) to `papercuts.md` next to the portfolio registry, under a new WORKFLOW section; the runner files them before releasing, and the work summary counts them. docs/maintainers/SKILL-QUALITY.md covers triage, the mechanical checks and a before-and-after testing procedure with a noise baseline and removal tests, run as sessions because the repository spawns no AI CLIs. tests/skill-lint.test.mjs checks frontmatter, description length, 500-line bodies and guides, link resolution and no `.mcp.json` in skills.
+
+Acceptance: tests/skill-lint.test.mjs and tests/papercuts.test.mjs. Not exercised: a real papercut filed by a session, a triage pass, a before-and-after test of any skill.
 
 ## Deferred unless separately requested
 

@@ -103,3 +103,28 @@ test('AI visibility run task records draft results and gap map and stays open in
   assert.ok(handoff.text.includes(run) && handoff.text.includes(gaps));
   assert.equal(readFileSync(taskFile, 'utf8'), markdown);
 });
+
+test('AI visibility checks each claim about the product and traces wrong ones to their source', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  assert.ok(text.includes('## 4. Check the facts'), 'fact check section missing');
+  assert.ok(text.includes('](#4-check-the-facts)'), 'prompt set does not point to the fact check');
+  for (const rule of [
+    'from discovery answers where it is one option in a list',
+    'only when the product is the nearest brand named before it',
+    '`accurate`, `false`, `outdated` or `unverifiable`',
+    'the URL the answer cited for it',
+    "competitors' comparison and alternatives pages",
+    '`source not found`',
+    'Never ask a model where it got a claim, and never guess a source',
+    '**Fix wrong facts at their source first**',
+    'unsent correction request',
+    'fixed at its source (with the task), still repeated, or gone',
+    '`ACCURACY.md`',
+  ]) assert.ok(text.includes(rule), `fact check lacks: ${rule}`);
+  const records = readFileSync(resolve(activityDir, 'RECORDS.md'), 'utf8');
+  assert.match(records, /## ACCURACY\.md/);
+  assert.match(records, /\| # \| Claim \(quoted\) \| Prompt · engine · mode · run \| Label \| Truth \(page\) \| Source of the wrong version \| Answers repeating it \|/);
+  assert.match(readFileSync('templates/WORKFLOW.md', 'utf8').split('\n').find(line => line.startsWith('| visibility |')), /fact check tracing each wrong claim to its source page/);
+  const prompt = readFileSync('src/core/task-prompt.ts', 'utf8');
+  assert.match(prompt, /trace each false or outdated one to the page it came from, in ACCURACY\.md/);
+});
