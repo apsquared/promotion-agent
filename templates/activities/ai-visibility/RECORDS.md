@@ -110,7 +110,7 @@ How to run each one:
 ...
 ```
 
-Later sheets reuse the same shape (`PROBE-SHEET-2.md`, `PROBE-SHEET-3.md`, ...), each taking the next uncovered slots.
+Later sheets reuse the same shape (`PROBE-SHEET-2.md`, `PROBE-SHEET-3.md`, ...), each taking the next uncovered slots. With the `browser` adapter the agent works through the same sheet itself and ticks each slot, or marks it `blocked`.
 
 ## RUN.md
 
@@ -118,6 +118,7 @@ Later sheets reuse the same shape (`PROBE-SHEET-2.md`, `PROBE-SHEET-3.md`, ...),
 # AI visibility run — Example Desk — 2026-11-02
 
 Prompt set version 1. Adapters: manual, session-search.
+Probing choice: paste (asked 2026-11-02; the owner chose paste). For `browser`, quote the owner's words and date, e.g. "browser, terms risk accepted: 'go ahead, automate it' (2026-11-02)", and note logged out, temporary chat or signed in per engine.
 Coverage: sheet 1 complete (18 of 18 pastes).
 
 | Slot | Done | Remaining |

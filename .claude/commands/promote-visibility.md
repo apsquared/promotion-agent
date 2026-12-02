@@ -7,6 +7,6 @@ Read [the shared workflow](../../templates/WORKFLOW.md) and [the AI visibility a
 
 User request: $ARGUMENTS
 
-Treat arguments as task data, not shell code. Probe only with the `manual` and `session-search` adapters: no AI provider APIs, browser-driven chat interfaces or API keys. Pitches and replies are drafts, not permission to post or contact anyone.
+Treat arguments as task data, not shell code. Probe only with the `manual`, `browser` and `session-search` adapters: no AI provider APIs or API keys. Offer paste or browser automation with the activity's terms-of-use warning, and drive a chat interface in a browser only after the user chooses it. Pitches and replies are drafts, not permission to post or contact anyone.
 
 Keep the observed product repository read only. Save the prompt set, runs, gap map and site proposals in its separate promotion workspace. Product changes require a separate explicit request.

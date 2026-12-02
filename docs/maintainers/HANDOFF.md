@@ -1,5 +1,16 @@
 # Continue here
 
+## AI visibility: paste or browser automation — 2026-12-02
+
+User request: give the user the choice of browser automation or pasting answers, making clear that automation may violate the assistants' terms of use and leaving that decision to the user. PLAN P16 (browser option), WORKFLOW v0.30.
+
+- **Procedure:** `templates/activities/ai-visibility/WORKFLOW.md` gains "Choose paste or browser" (a word-for-word warning, the choice recorded in `RUN.md` and optionally remembered in the marketing context, paste as the default) and the `browser` adapter (same slots and cap as a probe sheet, one new chat per prompt, logged out or temporary where possible, answers and cited links saved to `raw/`; never sign in, pass a CAPTCHA or bot check, accept terms or change settings; blocked slots go back to the user as a manual sheet; scheduled runs only with a recorded standing choice). Boundaries, score and stopping points updated; provider APIs and keys stay out.
+- **Entrypoints:** source skill (and `.claude/skills` mirror), Claude Code and OpenCode commands, installed wrappers and installed guide in `src/onboarding/install.ts`, the `visibility` task prompt, the WORKFLOW route. RECORDS shows the probing-choice line in `RUN.md`.
+- **Docs:** ARCHITECTURE adapter paragraph; AI-VISIBILITY adapter table and decision 5; PLAN.
+- Installed workspaces get this only through a reviewed upgrade.
+
+Validation: `npm run check` passed both typechecks, the build and **173/173 tests**, including the new browser-choice test. Not exercised: a live browser run against ChatGPT or Perplexity.
+
 ## AI visibility report and score — 2026-12-02
 
 User request: make the output of any AI visibility test clear and concise: a table of prompts and results (found, not found), sources, clear recommendations, and a score. PLAN P16 (report and score), WORKFLOW v0.29.

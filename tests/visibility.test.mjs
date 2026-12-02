@@ -32,7 +32,8 @@ test('shared workflow routes AI visibility requests to the one canonical activit
   const route = workflow.split('\n').find(line => line.startsWith('- **"How do we show up in ChatGPT?"'));
   assert.ok(route, 'AI visibility request route missing');
   assert.match(route, /activity `visibility`/);
-  assert.match(route, /`manual`.*`session-search`/);
+  assert.match(route, /`manual`.*`browser`.*`session-search`/);
+  assert.match(route, /only after the user chooses it/);
   assert.ok(links('templates/WORKFLOW.md').includes(resolve(activityDir, 'WORKFLOW.md')));
   const row = workflow.split('\n').find(line => line.startsWith('| visibility |'));
   assert.ok(row, 'AI visibility budget row missing');
@@ -161,4 +162,34 @@ test('AI visibility ends every run with a one-page report: score, prompts table,
   assert.match(records, /## Score\n\nDiscovery answers \(entity prompts excluded\)/);
   assert.match(readFileSync('src/core/task-prompt.ts', 'utf8'), /Write REPORT\.md in the activity's fixed shape/);
   assert.match(readFileSync('templates/WORKFLOW.md', 'utf8').split('\n').find(line => line.startsWith('| visibility |')), /one-page report with a 0–100 score/);
+});
+
+test('AI visibility offers paste or browser automation, warns about terms of use and leaves the choice to the user', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  assert.ok(text.includes('### Choose paste or browser') && text.includes('### `browser`'), 'browser choice sections missing');
+  for (const rule of [
+    '**Automating these services may violate their terms of use**',
+    "It's your decision and your risk.",
+    'Never choose `browser` for the user, never treat silence or a task\'s wording as the choice',
+    'Without a choice, use `manual`.',
+    'terms risk accepted by the owner on <date>',
+    'Never sign in, enter credentials, solve or bypass a CAPTCHA or bot check',
+    'give the user the remaining slots as a `manual` probe sheet',
+    'only when the marketing context records the standing choice',
+    'Do not call AI provider APIs, launch AI CLIs or ask the user for API keys.',
+    'Count only `manual` and `browser` answers',
+  ]) assert.ok(text.includes(rule), `browser option lacks: ${rule}`);
+  for (const path of entrypoints) {
+    const entry = readFileSync(path, 'utf8');
+    assert.match(entry, /`manual`, `browser` and `session-search`/, `${path} does not offer the browser option`);
+    assert.match(entry, /terms-of-use warning/, `${path} does not carry the warning`);
+    assert.match(entry, /only after the user chooses it/, `${path} lets the agent choose`);
+    assert.doesNotMatch(entry, /browser-driven chat interfaces/, `${path} still forbids the browser option`);
+  }
+  assert.equal(readFileSync('.claude/skills/promotion-visibility/SKILL.md', 'utf8'), readFileSync(entrypoints[0], 'utf8'));
+  const prompt = readFileSync('src/core/task-prompt.ts', 'utf8');
+  assert.match(prompt, /ask me with the activity's terms-of-use warning, and use paste unless I choose browser/);
+  const install = readFileSync('src/onboarding/install.ts', 'utf8');
+  assert.match(install, /Browser automation may violate those services' terms of use/);
+  assert.doesNotMatch(install, /browser-driven chat interfaces/);
 });
