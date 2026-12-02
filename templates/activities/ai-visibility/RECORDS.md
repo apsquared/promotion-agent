@@ -9,12 +9,64 @@ marketing/ai-visibility/
     PROBE-SHEET.md            sheet 1 the user runs by hand (at most 20 pastes)
     PROBE-SHEET-2.md          later sheets, each taking the next uncovered slots
     raw/                      the user's pasted answers, unedited
+    REPORT.md                 the one-page summary the user reads: score, prompts, fixes
     RUN.md                    recorded results
     ACCURACY.md               fact check: wrong claims and their sources
     GAPS.md                   ranked citation gap map
 ```
 
-A second run on the same date uses a suffix (`2026-11-02-2`). Run folders are never rewritten after their results are recorded; corrections go in a dated note at the end of `RUN.md`.
+A second run on the same date uses a suffix (`2026-11-02-2`). Run folders are never rewritten after their results are recorded; corrections go in a dated note at the end of `RUN.md`. `REPORT.md` is the exception while a run is open: it is rewritten each time a sheet's answers are recorded.
+
+## REPORT.md
+
+Keep this shape and order exactly; the same text is the reply in the conversation. Keep prompts in the table short (trim to about 60 characters; the full wording is in `PROMPTS.md`).
+
+```markdown
+# AI visibility report — Example Desk — 2026-11-02
+
+**Score: 19 / 100 · rarely named** — named in 3 of 16 discovery answers (ChatGPT and Perplexity, web search on).
+Competitors on the same answers: Note Harbor 69 · Desk Pilot 44 · Paper Trail 13
+Accuracy: 2 of 5 claims about Example Desk correct · 1 wrong price
+Change: baseline (first run)
+
+## Prompts
+
+✓ #n = named at position n · ✗ = not named · – = not probed yet
+
+| ID | Prompt | ChatGPT | Perplexity | Gemini | Claude | Named instead |
+|---|---|---|---|---|---|---|
+| Q01 | Best simple task board for a one-person startup? | ✗ | ✓ #3 | – | – | Note Harbor, Desk Pilot |
+| Q02 | Good alternatives to Note Harbor? | ✗ | ✗ | – | – | Desk Pilot, Paper Trail |
+| Q03 | Free kanban app that works offline? | ✓ #2 | ✗ | – | – | Note Harbor |
+| Q04 | What is Example Desk? (entity) | ✓ wrong price | ✓ | – | – | — |
+
+## Wrong facts
+
+| Claim | Truth | Came from | Fix |
+|---|---|---|---|
+| "costs $12 a month" (3 answers) | $9 a month | Our old launch post: https://example-desk.example/blog/launch | Update the post (T-031) |
+| "has no offline mode" (1 answer) | Offline since v2 | Competitor comparison: https://example.org/note-harbor-vs-example-desk | Correction request draft (T-032) |
+
+## Top sources cited instead
+
+| Source | Class | Cited for | Names | Play |
+|---|---|---|---|---|
+| https://example.org/best-task-boards | Editorial roundup | Q01, Q03 | Note Harbor, Desk Pilot | Inclusion pitch |
+| https://www.reddit.com/r/example/comments/... | Community | Q02 | Note Harbor | Disclosed reply |
+
+## Recommendations
+
+1. **Fix the $12 price on the launch post** — 3 answers repeat it and it is the page they cite. T-031.
+2. **Pitch example.org's "best task boards" roundup** with the offline-mode angle — cited in 4 of 16 answers, names both main competitors. T-033.
+3. **Reply as the maker in the r/example alternatives thread** — the only source ChatGPT cited for Q02. Not queued (task limit).
+4. **Ask example.org to correct "no offline mode"** — draft ready, unsent. T-032.
+
+Re-measure on or after 2026-11-30 (T-034), same prompts and engines.
+
+Limits: Gemini, Claude and memory mode not probed yet; one run per prompt, so each ✓ or ✗ is one sample.
+```
+
+Before answers arrive, keep the title, replace the headline with "No score yet", say what is done and what the user does next, and include any wrong facts or site problems already found; leave out the empty sections.
 
 ## PROMPTS.md
 
@@ -87,6 +139,11 @@ Coverage: sheet 1 complete (18 of 18 pastes).
 | Prompt | Engine | Mode | Example Desk | Note Harbor | Desk Pilot |
 |---|---|---|---|---|---|
 | Q01 | ChatGPT | retrieval | 0 of 2 | 2 of 2 | 1 of 2 |
+
+## Score
+
+Discovery answers (entity prompts excluded): 16 · ChatGPT and Perplexity, retrieval.
+Example Desk 3 of 16 = 19 · Note Harbor 11 of 16 = 69 · Desk Pilot 7 of 16 = 44 · Paper Trail 2 of 16 = 13
 
 ## Retrieval candidates (session-search)
 

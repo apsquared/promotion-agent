@@ -166,7 +166,8 @@ const CATEGORY_STEPS: Record<PromptCategory, string> = {
 4. Record my pasted answers in RUN.md with mention rates (k of N) and only the citations the engines returned; never ask a model for its sources. Check every claim the answers make about the product against the live site and trace each false or outdated one to the page it came from, in ACCURACY.md. Build the ranked citation gap map in GAPS.md.
 5. Fix wrong facts about price, plans, limits or availability at their source first: our own pages in the product proposal, profiles as directory updates, third-party pages as unsent correction requests.
 6. Queue at most three follow-ups (outreach, engagement, directory, video, product or blog, plus a re-measure not before four weeks out). Training-crawler access is my per-product decision. Pitches and replies stay unsent.
-7. Record task-linked draft evidence for RUN.md, ACCURACY.md and GAPS.md. The run is complete when results, the fact check and the gap map exist; the visibility goal itself is never complete.`,
+7. Write REPORT.md in the activity's fixed shape and give me the same report here: the 0–100 visibility score with its fraction and each competitor's score, a prompts table (✓ named / ✗ not named per engine), wrong facts, the top sources cited instead and at most five specific, evidence-backed recommendations with task IDs.
+8. Record task-linked draft evidence for REPORT.md, RUN.md, ACCURACY.md and GAPS.md. The run is complete when the report, results, fact check and gap map exist; the visibility goal itself is never complete.`,
 
   blog: `## How to work this task
 

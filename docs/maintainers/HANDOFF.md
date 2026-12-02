@@ -1,5 +1,16 @@
 # Continue here
 
+## AI visibility report and score — 2026-12-02
+
+User request: make the output of any AI visibility test clear and concise: a table of prompts and results (found, not found), sources, clear recommendations, and a score. PLAN P16 (report and score), WORKFLOW v0.29.
+
+- **Procedure:** `templates/activities/ai-visibility/WORKFLOW.md` gains "Score" and "Report the results" (the old "Save and report" is now "Report the results" plus "Save"). Score = discovery answers naming the product ÷ discovery answers probed × 100, with bands (`invisible`, `rarely named`, `sometimes named`, `often named`, `usually named`), each tracked competitor scored on the same answers, the fraction always printed, `provisional` below 10 answers, accuracy beside it, no score before answers arrive. The re-measure leads with the score and compares only matching prompt-set versions, engines and slots.
+- **Record:** new `REPORT.md` shape in `RECORDS.md` with a fictional Example Desk example (headline, prompts table with `✓ #n` / `✗` / `–`, wrong facts, top sources, recommendations, limits) and a `## Score` section in `RUN.md`. `REPORT.md` is rewritten as sheets come in.
+- **Wiring:** WORKFLOW budget row, `visibility` task prompt (new step 7, evidence now includes REPORT.md), installed guide in `src/onboarding/install.ts`, `AI-VISIBILITY.md` (decision and rationale), PLAN.
+- Installed workspaces get this only through a reviewed upgrade.
+
+Validation: `npm run check` passed both typechecks, the build and **172/172 tests**, including the new report test (procedure rules, section order of the example, the example's score matching its fraction). Not exercised: a report built from real pasted answers.
+
 ## Journalist requests, skill quality and AI fact check — 2026-12-01
 
 User request: after a review of the user's X bookmarks, (1) add journalist requests, (2) make updates from Uber Engineering's post on evaluating agent skills, and (3) add OpenAEO's accuracy check to AI visibility. PLAN P26 and P27, WORKFLOW v0.28.

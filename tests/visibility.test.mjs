@@ -128,3 +128,37 @@ test('AI visibility checks each claim about the product and traces wrong ones to
   const prompt = readFileSync('src/core/task-prompt.ts', 'utf8');
   assert.match(prompt, /trace each false or outdated one to the page it came from, in ACCURACY\.md/);
 });
+
+test('AI visibility ends every run with a one-page report: score, prompts table, sources and specific recommendations', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  for (const section of ['## Score', '## Report the results', '## Save']) assert.ok(text.includes(section), `procedure lacks ${section}`);
+  for (const rule of [
+    'answers that name the product ÷ discovery answers probed × 100',
+    'entity prompts contain the product\'s name',
+    '`session-search` results are not engine answers',
+    'Score each tracked competitor the same way',
+    'Always print the fraction behind the score',
+    'mark it `provisional`',
+    '**Accuracy** sits beside the score, never inside it',
+    'No answers yet means no score',
+    '`✓ #n` (named at position n), `✗` (not named) or `–` (not probed)',
+    'at most five numbered actions',
+    'a recommendation the user can\'t act on today is not one',
+    'Compare scores only when the prompt-set version, engines and slots match',
+    '](RECORDS.md#reportmd)',
+  ]) assert.ok(text.includes(rule), `report rules lack: ${rule}`);
+  const records = readFileSync(resolve(activityDir, 'RECORDS.md'), 'utf8');
+  const report = records.slice(records.indexOf('## REPORT.md'), records.indexOf('## PROMPTS.md'));
+  assert.ok(report.length > 0, 'REPORT.md shape missing');
+  const order = ['**Score:', 'Competitors on the same answers:', 'Accuracy:', 'Change:', '## Prompts', '## Wrong facts', '## Top sources cited instead', '## Recommendations', 'Re-measure on or after', 'Limits:'];
+  const positions = order.map(marker => report.indexOf(marker));
+  for (const [i, marker] of order.entries()) assert.ok(positions[i] >= 0, `REPORT.md example lacks ${marker}`);
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'REPORT.md sections out of order');
+  assert.match(report, /\| ID \| Prompt \| ChatGPT \| Perplexity \| Gemini \| Claude \| Named instead \|/);
+  // The fictional example's score agrees with its fraction.
+  const [, score, k, n] = report.match(/\*\*Score: (\d+) \/ 100 · [a-z ]+\*\* — named in (\d+) of (\d+)/);
+  assert.equal(Number(score), Math.round((Number(k) / Number(n)) * 100));
+  assert.match(records, /## Score\n\nDiscovery answers \(entity prompts excluded\)/);
+  assert.match(readFileSync('src/core/task-prompt.ts', 'utf8'), /Write REPORT\.md in the activity's fixed shape/);
+  assert.match(readFileSync('templates/WORKFLOW.md', 'utf8').split('\n').find(line => line.startsWith('| visibility |')), /one-page report with a 0–100 score/);
+});

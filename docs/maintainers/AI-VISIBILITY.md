@@ -165,7 +165,7 @@ Publish it as a public report page (a `product` or `blog` task), then use it as 
 
 ### 8. Re-measure
 
-Re-run the same prompt set on a schedule held by a queued task (for example "Not before 2026-11-18"), never a timer. Retrieval changes show within weeks; memory changes only with new model versions. Report per prompt and per engine, never as one blended score:
+Re-run the same prompt set on a schedule held by a queued task (for example "Not before 2026-11-18"), never a timer. Retrieval changes show within weeks; memory changes only with new model versions. Lead with the 0–100 score (see Report below), then report per prompt and per engine:
 
 - mention rate (us and each competitor), position in the answer, and whether the description is accurate;
 - share of cited URLs that are earned versus owned;
@@ -173,6 +173,12 @@ Re-run the same prompt set on a schedule held by a queued task (for example "Not
 - each wrong claim from the previous run: fixed at its source, still repeated, or gone.
 
 Completing outreach or site tasks never completes the visibility goal; only a re-measure shows movement, and even then correlation with a specific task is not proof that it caused the change.
+
+### Report and score (added 2026-12-02)
+
+User request: make the output of every run clear and concise, with a table of prompts and results, the sources, clear recommendations and a score. Each run now ends with `REPORT.md`, also given in the conversation, in a fixed order: headline score, a prompts × engines table (`✓ #n`, `✗`, `–`), wrong facts, the top five sources cited instead, at most five recommendations and limits. Each recommendation names the exact page, source or prompt, the evidence behind it and its task ID.
+
+The score is the share of discovery answers that name the product, × 100, with each tracked competitor scored on the same answers. It replaces the earlier "never one blended score" rule as a headline only: the per-prompt table is always shown beneath it. Choices: entity prompts are excluded because they contain the product's name; `session-search` results are excluded because they are not engine answers; no weighting by priority, so the user can check the arithmetic from the fraction; accuracy is shown beside the score instead of folded into it, because a well-known product described wrongly and an unknown product are different problems; below 10 answers the score is `provisional`; scores are compared only across runs with the same prompt-set version, engines and slots.
 
 ## Probe adapters
 
