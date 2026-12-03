@@ -151,7 +151,7 @@ test('AI visibility ends every run with a one-page report: score, prompts table,
   const records = readFileSync(resolve(activityDir, 'RECORDS.md'), 'utf8');
   const report = records.slice(records.indexOf('## REPORT.md'), records.indexOf('## PROMPTS.md'));
   assert.ok(report.length > 0, 'REPORT.md shape missing');
-  const order = ['**Score:', 'Competitors on the same answers:', 'Accuracy:', 'Change:', '## Prompts', '## Wrong facts', '## Top sources cited instead', '## Recommendations', 'Re-measure on or after', 'Limits:'];
+  const order = ['**Score:', 'Competitors on the same answers:', 'Accuracy:', 'Change:', 'Visits from AI assistants:', '## Prompts', '## Wrong facts', '## Top sources cited instead', '## Recommendations', 'Re-measure on or after', 'Limits:'];
   const positions = order.map(marker => report.indexOf(marker));
   for (const [i, marker] of order.entries()) assert.ok(positions[i] >= 0, `REPORT.md example lacks ${marker}`);
   assert.deepEqual([...positions].sort((a, b) => a - b), positions, 'REPORT.md sections out of order');
@@ -192,4 +192,21 @@ test('AI visibility offers paste or browser automation, warns about terms of use
   const install = readFileSync('src/onboarding/install.ts', 'utf8');
   assert.match(install, /Browser automation may violate those services' terms of use/);
   assert.doesNotMatch(install, /browser-driven chat interfaces/);
+});
+
+test('AI visibility lists likely-read pages below cited gaps and reports assistant visits only from user-supplied totals', () => {
+  const text = readFileSync(resolve(activityDir, 'WORKFLOW.md'), 'utf8');
+  for (const rule of [
+    '**Likely read:**',
+    'never say an assistant read or cited the page',
+    'Rank likely-read gaps below them',
+    '## Visits from AI assistants',
+    'never sign in to their analytics or ask for keys',
+    'Take totals only, never visitor-level data',
+    'The count is a minimum',
+    'Keep it out of the score, and never credit a rise to a particular task',
+  ]) assert.ok(text.includes(rule), `procedure lacks: ${rule}`);
+  const records = readFileSync(resolve(activityDir, 'RECORDS.md'), 'utf8');
+  assert.ok(records.indexOf('## Likely read, not cited') > records.indexOf('## GAPS.md'), 'GAPS.md example lacks likely-read pages');
+  assert.match(readFileSync('src/core/task-prompt.ts', 'utf8'), /never sign in to my analytics/);
 });

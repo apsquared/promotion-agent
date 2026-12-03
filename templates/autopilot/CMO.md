@@ -49,8 +49,9 @@ Write down at least six candidates, one line each, from these sources:
 2. **Do more of what worked:** the follow-on to the best measured result.
 3. **Try something new:** at least one activity from `neverTried`, or one not filed in the last 60 days. This keeps the portfolio from repeating the same three plays.
 4. **The calendar:** a seasonal or dated hook in the next four weeks that fits the product (a holiday, a yearly event in its market, a planned release).
-5. **The portfolio:** a fit between two of the user's products, such as cross-promotion to an overlapping audience, a shared guide, or reusing one product's working play on another. File it in the product that benefits and disclose that the same owner runs both.
-6. **The skills on hand:** what the agent can do here.
+5. **New topics:** something this product's buyers have only just started asking about (a new tool, format, rule or release) that few pages answer well yet. Use the session's search tools; skip this source if there are none. It counts only with a dated source showing the topic is new, a live search showing no good answer, and a product that genuinely helps with it. File it as a `blog` task, or a `product` task for a small tool or page, with both links and the date the opening is likely to close in `Materials:`. Skip news with no link to the product, and never imply a connection with a brand in the news.
+6. **The portfolio:** a fit between two of the user's products, such as cross-promotion to an overlapping audience, a shared guide, or reusing one product's working play on another. File it in the product that benefits and disclose that the same owner runs both.
+7. **The skills on hand:** what the agent can do here.
 
 | Activity | Guide or skill |
 |---|---|
