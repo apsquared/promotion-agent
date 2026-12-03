@@ -144,7 +144,12 @@ Classify every cited and candidate URL:
 | Reference (Wikipedia, Wikidata) | Wikidata entity if missing; Wikipedia only if genuinely notable, never self-written |
 | Open-source list | Pull request draft |
 
-A **gap** is a URL cited when a tracked competitor was named and the product was not. Rank gaps by how many prompts and engines cite them, the priority of those prompts, and how feasible it is to get in. For the top gaps, the [domain rank check](../domain-rank.md) shows how established each cited domain is; a high-authority domain is usually worth more and harder to get into. Save the ranking in `marketing/ai-visibility/<run-date>/GAPS.md`, including gaps that won't be queued yet. Deduplicate against earlier gap lists, open and done tasks, thread history and skipped/snoozed dispositions; a gap already covered by a task is updated, not re-queued.
+There are two kinds of **gap**:
+
+- **Cited:** a URL an assistant cited when a tracked competitor was named and the product was not.
+- **Likely read:** a page no recorded answer cited, but that ranks in the top 10 of the `session-search` results for a `P1` prompt or a fan-out query and names a tracked competitor but not the product. Assistants read many more pages than they cite, so these can shape an answer without appearing in its sources. Open each one to confirm who it names; check at most 10 pages per run, starting with those that rank for the most queries. This is an inference from search results: never say an assistant read or cited the page.
+
+Rank cited gaps first, by how many prompts and engines cite them, the priority of those prompts, and how feasible it is to get in. Rank likely-read gaps below them, by how many queries they rank for and feasibility. For the top gaps, the [domain rank check](../domain-rank.md) shows how established each cited domain is; a high-authority domain is usually worth more and harder to get into. Save the ranking in `marketing/ai-visibility/<run-date>/GAPS.md`, including gaps that won't be queued yet. Deduplicate against earlier gap lists, open and done tasks, thread history and skipped/snoozed dispositions; a gap already covered by a task is updated, not re-queued.
 
 ## 6. Choose plays and queue follow-ups
 
@@ -183,6 +188,7 @@ Compare scores only when the prompt-set version, engines and slots match; otherw
 - the product's and each tracked competitor's mention rate (k of N), position and description accuracy;
 - the share of cited URLs that are earned versus owned;
 - gaps closed and opened since the last run, with the task that targeted each gap;
+- [visits from AI assistants](#visits-from-ai-assistants), when the user supplies fresh numbers;
 - each wrong claim from the last run: fixed at its source (with the task), still repeated, or gone. Engines recrawl at different speeds, so a claim can persist for weeks after its source is fixed.
 
 A change after a task is correlation, not proof that the task caused it. Label effects "expected" until a re-measure shows them, and never claim causation.
@@ -200,14 +206,24 @@ Give every run with recorded answers one **AI visibility score** from 0 to 100, 
 
 Recompute the score from `RUN.md` each time a sheet's answers are recorded.
 
+## Visits from AI assistants
+
+Being named matters when it brings people to the site. When the user can supply numbers from their own analytics, report visits from AI assistants beside the score:
+
+- Ask once per run for monthly visits by referrer, plus landing pages and sign-ups if their tool shows them. This is optional: carry on without it and write "not measured". The user makes the export or pastes the totals (`Human required:` in a task); never sign in to their analytics or ask for keys. Take totals only, never visitor-level data, and save them in the run's `data/` folder.
+- Count ChatGPT (`chatgpt.com`, `chat.openai.com`, `utm_source=chatgpt.com`), Perplexity (`perplexity.ai`), Gemini (`gemini.google.com`), Claude (`claude.ai`) and Copilot (`copilot.microsoft.com`), without counting one visit under both its referrer and its tag. List any others separately.
+- Compare complete months of the same measure, and print the numbers, not only a percentage. Small numbers are noise.
+- The count is a minimum: many visits from assistants arrive without a referrer, and people also search for the name later.
+- Keep it out of the score, and never credit a rise to a particular task.
+
 ## Report the results
 
 Every run ends with `marketing/ai-visibility/<run-date>/REPORT.md`, shaped exactly as in [records](RECORDS.md#reportmd), and the same report in the conversation. It is the one page the user reads: short enough to scan in a minute, with every detail one link away in `RUN.md`, `ACCURACY.md` and `GAPS.md`. Rewrite it whenever a sheet's answers are recorded, so it always reflects every slot covered so far. In this order:
 
-1. **Headline:** the score and band with its fraction, each tracked competitor's score, accuracy, and the change since the last comparable run (or "baseline").
+1. **Headline:** the score and band with its fraction, each tracked competitor's score, accuracy, the change since the last comparable run (or "baseline"), and visits from AI assistants (or "not measured").
 2. **Prompts table:** one row per prompt, one column per engine probed. Each cell is `✓ #n` (named at position n), `✗` (not named) or `–` (not probed); with several runs, `k/N`. A last column lists who was named instead. Entity prompts go in the same table, marked as such.
 3. **Wrong facts:** each false or outdated claim with the truth, the page it came from and the fix. Write "None found in N claims" when there are none.
-4. **Top sources cited instead:** at most five, from `GAPS.md`: source, class, prompts it was cited for, who it names, and the play.
+4. **Top sources cited instead:** at most five cited gaps, from `GAPS.md`: source, class, prompts it was cited for, who it names, and the play.
 5. **Recommendations:** at most five numbered actions, highest value first in the order of step 6. Each is one sentence starting with a verb, naming the exact page, source or prompt it targets, the evidence behind it ("cited in 4 of 9 ChatGPT answers") and its task ID or "not queued". Never "improve SEO" or "build authority": a recommendation the user can't act on today is not one. End with the re-measure date and task.
 6. **Limits:** one or two lines: engines or modes not covered, small N, blocked tools.
 
