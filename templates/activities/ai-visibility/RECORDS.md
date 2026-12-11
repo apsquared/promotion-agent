@@ -9,6 +9,7 @@ marketing/ai-visibility/
     PROBE-SHEET.md            sheet 1 the user runs by hand (at most 20 pastes)
     PROBE-SHEET-2.md          later sheets, each taking the next uncovered slots
     raw/                      the user's pasted answers, unedited
+    data/                     optional analytics totals the user supplied
     REPORT.md                 the one-page summary the user reads: score, prompts, fixes
     RUN.md                    recorded results
     ACCURACY.md               fact check: wrong claims and their sources
@@ -28,6 +29,7 @@ Keep this shape and order exactly; the same text is the reply in the conversatio
 Competitors on the same answers: Note Harbor 69 · Desk Pilot 44 · Paper Trail 13
 Accuracy: 2 of 5 claims about Example Desk correct · 1 wrong price
 Change: baseline (first run)
+Visits from AI assistants: 41 in October, 28 in September (owner's analytics; a minimum)
 
 ## Prompts
 
@@ -195,4 +197,12 @@ Wrong claims with a source are correction targets: own pages go in the `product`
 | 2 | https://www.reddit.com/r/example/comments/... | Community | Q02 | ChatGPT | Note Harbor | High | Disclosed reply | not queued |
 
 Not queued yet: reasons per row (budget, skipped, waiting on a fact).
+
+## Likely read, not cited
+
+Pages that rank for the same searches and name a competitor but not Example Desk. Inferred from search results; no recorded answer cited them.
+
+| Rank | URL | Class | Ranks for (source, position) | Competitors named | Feasibility | Play | Task |
+|---|---|---|---|---|---|---|---|
+| 1 | https://example.com/kanban-tools-for-founders | Editorial roundup | "best task board solo founder" (Bing #3), "simple kanban app" (Bing #6) | Desk Pilot | Medium: updated this year, author listed | Inclusion pitch | not queued |
 ```

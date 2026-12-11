@@ -180,6 +180,15 @@ User request: make the output of every run clear and concise, with a table of pr
 
 The score is the share of discovery answers that name the product, × 100, with each tracked competitor scored on the same answers. It replaces the earlier "never one blended score" rule as a headline only: the per-prompt table is always shown beneath it. Choices: entity prompts are excluded because they contain the product's name; `session-search` results are excluded because they are not engine answers; no weighting by priority, so the user can check the arithmetic from the fraction; accuracy is shown beside the score instead of folded into it, because a well-known product described wrongly and an unknown product are different problems; below 10 answers the score is `provisional`; scores are compared only across runs with the same prompt-set version, engines and slots.
 
+### Likely-read pages and visits (added 2026-12-02)
+
+Two additions from Tibo's X article "13 AI automations that grew our AI traffic by 473% in 6 months", shared by the user:
+
+- **Likely-read gaps.** The article cites an Outrank test in which ChatGPT read about 36 pages per answer and cited about 4. A gap map built only from citations misses most of what shapes an answer, so pages that rank for the same searches and name a competitor but not the product are now listed too, below cited gaps and labeled as inferred.
+- **Visits from AI assistants.** The score shows whether the product is named, not whether that brings anyone. The report now includes assistant visits when the user supplies totals from their own analytics. They stay outside the score, are described as a minimum and are never credited to a task.
+
+Not adopted: replies posted from a pool of warmed-up Reddit accounts and upvoted to the top, buying the #1 spot in roundups, and a daily backlink package. The growth figures are the author's own, nothing separates the effect of each automation, and most of the recommended tools are listed as the author's own products.
+
 ## Probe adapters
 
 The probe is the one step that needs other AI systems, and AGENTS.md says not to spawn AI CLIs or check provider authentication. The design follows P13's adapter pattern, with a manual default:
@@ -241,6 +250,7 @@ Acceptance for P16a follows P09/P12: source and installed entrypoints resolve af
 - [Search Engine Land — GEO in 2026](https://searchengineland.com/mastering-generative-engine-optimization-in-2026-full-guide-469142)
 - [Frase — AI visibility tools compared](https://frase.io/blog/the-10-best-ai-visibility-tools-in-2026)
 - Review feedback supplied by the user on 2026-10-21: the two-layer model, the earned-media quote, the ROI ordering, the 9.6M-query and Sept 2026 citation shares, the 86% industry-site and 8× mention figures, the four gates, the 8–14 week refresh and the TVFoodMaps/BarGPT examples. These were not independently verified.
+- [Tibo, "13 AI automations that grew our AI traffic by 473% in 6 months"](https://x.com/tibo_maker/status/2128113097244090678), shared by the user on 2026-12-02. Vendor data; text read, screenshots and replies not reviewed; not independently verified.
 - Outrank founder's AEO experiment, shared by the user on 2026-10-21: 1,329 citations, median DR 86, 7% under DR 30, the 73%/7%/3% format split, ChatGPT's 63% original-source share, and the interactivity observation. Vendor data; not independently verified.
 
 Most quantitative claims in this space come from vendors selling GEO tools. The consistent qualitative findings (earned mentions, identical entity data, quotable evidence, retrieval via the engines' search indexes) are more reliable than any single number.

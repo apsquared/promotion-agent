@@ -1,5 +1,17 @@
 # Continue here
 
+## AI visibility: likely-read pages, assistant visits and new-topic ideas — 2026-12-02
+
+User request: review Tibo's X article on 13 automations for AI traffic and add the three ideas the agent lacked. PLAN P16 (likely-read pages and visits), WORKFLOW v0.31.
+
+- **Likely-read gaps:** step 5 of `templates/activities/ai-visibility/WORKFLOW.md` also lists pages that rank in the top 10 for the same searches and name a competitor but not the product (at most 10 opened per run), below cited gaps and labeled as inferred. `GAPS.md` example updated in `RECORDS.md`.
+- **Visits from AI assistants:** new section and `REPORT.md` line, from totals the user supplies from their own analytics; optional, outside the score, no sign-in.
+- **New topics:** a new idea source in `templates/autopilot/CMO.md`, requiring a dated source, a live search with no good answer and real product fit.
+- **Wiring:** WORKFLOW budget row, `visibility` task prompt, installed guide in `src/onboarding/install.ts`, AI-VISIBILITY (rationale and what was not adopted), PLAN.
+- Installed workspaces get this only through a reviewed upgrade.
+
+Validation: `npm run check` passed both typechecks, the build and **174/174 tests**, including the new likely-read and visits test. Not exercised: a live visibility run, real analytics totals or a CMO review using the new source.
+
 ## AI visibility: paste or browser automation — 2026-12-02
 
 User request: give the user the choice of browser automation or pasting answers, making clear that automation may violate the assistants' terms of use and leaving that decision to the user. PLAN P16 (browser option), WORKFLOW v0.30.

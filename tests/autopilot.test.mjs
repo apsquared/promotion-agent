@@ -311,7 +311,7 @@ test('CMO and runner procedures are routed, linked and mirrored as checkout skil
     '.claude/commands/promote-cmo.md', '.claude/commands/promote-autopilot.md'])
     for (const link of links(file)) assert.ok(existsSync(link), `${file}: ${link}`);
   const cmo = readFileSync('templates/autopilot/CMO.md', 'utf8');
-  for (const rule of [/CMO idea YYYY-MM-DD/, /claim --database .* --purpose ideation/, /neverTried/, /Try something new/, /skipped/, /Human required:/, /release .*--outcome ideas/])
+  for (const rule of [/CMO idea YYYY-MM-DD/, /claim --database .* --purpose ideation/, /neverTried/, /Try something new/, /\*\*New topics:\*\*.*dated source.*live search showing no good answer/, /skipped/, /Human required:/, /release .*--outcome ideas/])
     assert.match(cmo, rule);
   const runner = readFileSync('templates/autopilot/RUNNER.md', 'utf8');
   for (const rule of [/marketing\/handoffs\/T-NNN\.md/, /--outcome handoff/, /renew/, /Paste this into an agent in the promotion workspace/, /claude-run-/, /codex-run-/, /--trigger scheduled/, /--filed/, /neverAllowed/])
